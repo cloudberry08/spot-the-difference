@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards — a spot-the-difference game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Twin Postcards</h1>
+        <p id="level-name">Harbour Dawn</p>
+      </div>
+    </div>
+    <div class="hud-stats" role="status" aria-label="Game status">
+      <div class="stat"><span class="stat-label">Found</span><span class="stat-value" id="stat-found">0 / 5</span></div>
+      <div class="stat"><span class="stat-label">Left</span><span class="stat-value" id="stat-left">5</span></div>
+      <div class="stat"><span class="stat-label">Time</span><span class="stat-value" id="stat-time">0:00</span></div>
+      <div class="stat"><span class="stat-label">Mistakes</span><span class="stat-value" id="stat-mistakes">0</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="stat-score">0</span></div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-hint" type="button">Hint <span class="key">H</span></button>
+      <button id="btn-zoom" type="button" aria-pressed="false">Lens <span class="key">Z</span></button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound <span class="key">M</span></button>
+      <button id="btn-menu" type="button">Levels <span class="key">Esc</span></button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <canvas id="canvas-left" width="640" height="520"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="divider" aria-hidden="true"><span id="divider-badge">vs</span></div>
+    <figure class="panel" id="panel-right">
+      <canvas id="canvas-right" width="640" height="520"></canvas>
+      <figcaption>The twin</figcaption>
+    </figure>
+
+    <section id="overlay" aria-live="polite"></section>
+  </main>
+
+  <footer id="foot">
+    <p id="message">Click a difference on either postcard. Arrow keys move the ring, Enter marks it.</p>
+    <div id="progress" aria-hidden="true"></div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
